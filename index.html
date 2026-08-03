@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Metodologias Experimentais no Ensino de Ciências</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sistema de Inovação Pedagógica no Ensino Fundamental I">
+    
+    <!-- Google Fonts & FontAwesome para ícones modernos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c5282;
+            --secondary-color: #319795;
+            --bg-light: #f7fafc;
+            --text-color: #2d3748;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, rgba(44, 82, 130, 0.95), rgba(49, 151, 149, 0.95)), url('https://duyn491kcolsw.cloudfront.net/files/17/17i/17ib2g.png') center/cover no-repeat;
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .logo-content img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.3);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .logo-content img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text-wrapper em {
+            font-style: normal;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-slogan {
+            margin-top: 0.5rem;
+            font-family: 'Piazzolla', serif;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        nav {
+            margin-top: 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li.wnd-active a {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container & Pages System */
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        section:hover {
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        /* Componentes Específicos */
+        .quote-section {
+            text-align: center;
+        }
+
+        .quote-section img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        .quote-section .b-img-t {
+            font-family: 'Piazzolla', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--primary-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .grid-layout {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .grid-layout > div {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .grid-layout img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .grid-layout img:hover {
+            transform: scale(1.02);
+        }
+
+        h1, h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: #4a5568;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+
+        li {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        /* Grid de Navegação / Serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-color: var(--secondary-color);
+        }
+
+        .service-card img, .service-card svg {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px auto;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* Botão Pulsante */
+        .pulse-btn-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .pulse-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #319795, #2c5282);
+            color: white;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 0 0 0 rgba(49, 151, 149, 0.7);
+            animation: pulse 2s infinite;
+            transition: var(--transition);
+        }
+
+        .pulse-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(49, 151, 149, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(49, 151, 149, 0); }
+            100% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(49, 151, 149, 0); }
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            margin-left: 15px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout { flex-direction: column; }
+            nav ul { gap: 8px; }
+            nav ul li a { padding: 6px 12px; font-size: 0.85rem; }
+            section { padding: 20px; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-content">
+            <a onclick="showPage('inicio')">
+                <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000010-3d6833d685/WhatsApp_Image_2026-07-09_at_13.10.31-removebg-preview.png" alt="Logo">
+            </a>
+            <div class="logo-text-wrapper">
+                <em>Mec-Sipef I</em>
+            </div>
+        </div>
+        <div class="logo-slogan">
+            METODOLOGIAS EXPERIMENTAIS NO ENSINO DE CIÊNCIAS: SISTEMA DE INOVAÇÃO PEDAGÓGICA NO ENSINO FUNDAMENTAL I
+        </div>
+        <nav>
+            <ul>
+                <li id="nav-inicio" class="wnd-active"><a onclick="showPage('inicio')">Início</a></li>
+                <li id="nav-sobre"><a onclick="showPage('sobre')">Sobre nós</a></li>
+                <li id="nav-servicos"><a onclick="showPage('servicos')">Menu de Navegação</a></li>
+                <li id="nav-teoricos"><a onclick="showPage('teoricos')">MATERIAIS TEÓRICOS</a></li>
+                <li id="nav-praticos"><a onclick="showPage('praticos')">MATERIAIS PRÁTICOS</a></li>
+                <li id="nav-extras"><a onclick="showPage('extras')">ATIVIDADES EXTRAS</a></li>
+                <li id="nav-projetos"><a onclick="showPage('projetos')">IDEIAS DE PROJETOS</a></li>
+                <li id="nav-contato"><a onclick="showPage('contato')">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ================= PÁGINA: INÍCIO ================= -->
+        <div id="page-inicio" class="page-content active">
+            <section class="quote-section">
+                <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000008-9230a9230d/WhatsApp%20Image%202026-07-09%20at%2013.10.31.jpeg" alt="Paulo Freire">
+                <div class="b-img-t">"Me movo como educador porque, primeiro, me movo como gente." Paulo Freire</div>
+            </section>
+
+            <section>
+                <div class="grid-layout">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000012-9385e9385f/ChatGPT%20Image%2011%20de%20jul.%20de%202026%2C%2014_16_29.png" alt="Apresentação">
+                    </div>
+                    <div>
+                        <h1><strong>APRESENTAÇÃO</strong></h1>
+                        <p>O site <strong>"Metodologias Experimentais no Ensino de Ciências – Sistema de Inovação Pedagógica no Ensino Fundamental I"</strong> foi desenvolvido para apoiar professores e estudantes no processo de ensino e aprendizagem por meio de atividades científicas práticas, lúdicas e investigativas. Seu objetivo é promover a construção significativa do conhecimento, estimular a curiosidade, a observação e o pensamento científico, além de auxiliar na identificação das necessidades de aprendizagem dos alunos. Por meio de experimentos e desafios relacionados ao cotidiano, o material torna o ensino de Ciências mais dinâmico, participativo e contextualizado, contribuindo para o desenvolvimento das competências e habilidades previstas para o Ensino Fundamental I.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="grid-layout">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000020-e125ee125f/images.png" alt="Cadastre-se">
+                    </div>
+                    <div>
+                        <h1><strong>CADASTRE-SE</strong></h1>
+                        <p>Clique aqui e responda o formulário para quantitativar os números de acesso!</p>
+                        <div class="pulse-btn-container">
+                            <a href="https://forms.gle/ynXihrV3jZ2VJhAe9" class="pulse-button" rel="nofollow" target="_blank">
+                                <i class="fa-solid fa-pen-to-square"></i> Acessar Formulário de Acesso
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA: SOBRE NÓS ================= -->
+        <div id="page-sobre" class="page-content">
+            <section>
+                <h1 class="wnd-align-center" style="text-align: center; margin-bottom: 30px;"><strong>Sobre nós</strong></h1>
+                <div class="grid-layout">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000018-e4cf3e4cf5/EXP.jpeg" alt="Sobre nós">
+                    </div>
+                    <div>
+                        <p>O <strong>METODOLOGIAS EXPERIMENTAIS NO ENSINO DE CIÊNCIAS – Sistema de Inovação Pedagógica no Ensino Fundamental I</strong> é uma proposta educacional fundamentada nas teorias de <strong>Paulo Freire</strong> e <strong>Lev Vygotsky</strong>, valorizando a aprendizagem ativa, o diálogo, a investigação e a construção coletiva do conhecimento.</p>
+                        <p>Por meio de atividades práticas e experimentais, o projeto busca despertar a curiosidade, a criatividade e o pensamento crítico dos estudantes, tornando o ensino de Ciências mais significativo, participativo e conectado à realidade dos alunos.</p>
+                        <p><strong>Autor:</strong> Denilton Vitor Leite da Silva<br><strong>Orientador:</strong> João Rodrigues da Silva Bisneto<br><strong>Coorientador:</strong> Erismar Rodrigues da Silva</p>
+                        <p><strong>Mensagem:</strong><br><em>"Transformando a curiosidade em descoberta, a descoberta em conhecimento e o conhecimento em inovação."</em></p>
+                    </div>
+                </div>
+                <div style="margin-top: 30px;">
+                    <p class="wnd-align-justify">O <strong>METODOLOGIAS EXPERIMENTAIS NO ENSINO DE CIÊNCIAS – Sistema de Inovação Pedagógica no Ensino Fundamental I</strong> tem como objetivo promover uma aprendizagem significativa por meio da experimentação científica, incentivando os estudantes a desenvolverem a curiosidade, a observação, a investigação e o pensamento crítico.</p>
+                </div>
+            </section>
+
+            <section>
+                <div class="grid-layout">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000016-4a4c14a4c4/ChatGPT%20Image%2011%20de%20jul.%20de%202026%2C%2019_28_44.png" alt="Biografia do Autor">
+                    </div>
+                    <div>
+                        <h1><strong>BIOGRAFIA DO AUTOR</strong></h1>
+                        <p>Meu nome é <strong>Denilton Vitor Leite da Silva</strong>, tenho 17 anos, sou natural de <strong>Santana do Matos/RN</strong> e atualmente curso o <strong>2º ano do Ensino Médio</strong>. Desde cedo, desenvolvi interesse por tecnologia, sistemas e educação, áreas que me inspiraram a criar o projeto <strong>METODOLOGIAS EXPERIMENTAIS NO ENSINO DE CIÊNCIAS – Sistema de Inovação Pedagógica no Ensino Fundamental I</strong>, apresentado na <strong>FECAF – Feira de Ciências do Aristófanes Fernandes</strong>.</p>
+                        <p>Busco constantemente ampliar meus conhecimentos por meio de formações na área educacional, incluindo cursos da <strong>Associação Nova Escola</strong> voltados à alfabetização, inclusão e recomposição da aprendizagem, além de formação em <strong>Análise do Comportamento Aplicada (ABA)</strong> realizada na <strong>Escola Estadual Aristófanes Fernandes</strong>. Também sou estudante do <strong>Colégio Técnico em Enfermagem</strong> pelo <strong>Colégio Pirâmide</strong>.</p>
+                        <p>Acredito que a educação, a ciência e a inovação são ferramentas capazes de transformar vidas e contribuir para uma sociedade mais justa, inclusiva e desenvolvida.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h1 class="wnd-align-center" style="text-align: center; margin-bottom: 30px;"><strong>Histórico de Apresentações</strong></h1>
+                <div class="grid-layout">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000022-b9c48b9c49/WhatsApp%20Image%202026-07-12%20at%2007.29.49.jpeg" alt="Apresentação 1">
+                    </div>
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000024-75c6d75c6f/WhatsApp%20Image%202026-07-12%20at%2007.29.49%20%281%29.jpeg" alt="Apresentação 2">
+                        <p style="margin-top: 20px;">Minha primeira apresentação do projeto ocorreu na FEACF, onde recebi uma excelente avaliação e diversos elogios. Esse reconhecimento fortaleceu minha motivação para continuar atuando e me desenvolvendo na área. Atualmente, o projeto está sendo aprimorado com a criação de um sistema que visa melhorar seu desempenho, eficiência e potencial de impacto.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA: MENU DE NAVEGAÇÃO ================= -->
+        <div id="page-servicos" class="page-content">
+            <section>
+                <h1 class="wnd-align-center" style="text-align: center; margin-bottom: 40px;"><strong>Menu de Navegação</strong></h1>
+                
+                <div class="services-grid">
+                    <div class="service-card" onclick="showPage('teoricos')">
+                        <div>
+                            <img src="https://duyn491kcolsw.cloudfront.net/files/36/36z/36zm9v.svg" alt="Ícone Teórico">
+                            <h3><strong>MATERIAIS DE ENSINO TEÓRICOS</strong></h3>
+                            <p>Conteúdos elaborados para apoiar a aprendizagem dos estudantes por meio de explicações claras, conceitos fundamentais e atividades de aprofundamento.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="showPage('praticos')">
+                        <div>
+                            <img src="https://duyn491kcolsw.cloudfront.net/files/2h/2h5/2h5jky.svg" alt="Ícone Prático">
+                            <h3><strong>MATERIAIS DE ENSINO PRÁTICO</strong></h3>
+                            <p>Recursos e atividades desenvolvidos para estimular a aprendizagem por meio da experimentação, da investigação e da aplicação dos conhecimentos.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="showPage('extras')">
+                        <div>
+                            <img src="https://duyn491kcolsw.cloudfront.net/files/2a/2ah/2ah63g.svg" alt="Ícone Extras">
+                            <h3><strong>ATIVIDADES EXTRAS</strong></h3>
+                            <p>Conjunto de atividades complementares destinadas a reforçar e ampliar os conhecimentos trabalhados em sala de aula.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card" onclick="showPage('projetos')">
+                        <div>
+                            <img src="https://duyn491kcolsw.cloudfront.net/files/26/26g/26gl1q.svg" alt="Ícone Projetos">
+                            <h3><strong>IDEIAS DE PROJETOS</strong></h3>
+                            <p>Sugestões de projetos educativos que estimulam a criatividade, a investigação e o trabalho colaborativo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA: MATERIAIS TEÓRICOS (COMPLETA E RESTAURADA) ================= -->
+        <div id="page-teoricos" class="page-content">
+            <section>
+                <div class="container">
+                    <figure class="figure reveal">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000026-69b7569b77/TxlrW.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px; margin-bottom: 25px;">
+                    </figure>
+                    <div class="text-block reveal">
+                        <p>A ferramenta <strong>"Materiais de Ensino Teórico"</strong> foi elaborado com o objetivo de subsidiar o trabalho docente no Ensino Fundamental I, oferecendo um conjunto organizado de conteúdos teóricos que servem de base para o desenvolvimento de aulas investigativas em Ciências. Com uma abordagem lúdica e acessível, o documento valoriza a curiosidade natural das crianças, estimulando a observação, a formulação de perguntas científicas e a construção do pensamento crítico por meio de atividades práticas e reflexivas. Cada seção apresenta conceitos fundamentais de forma clara, conectando a ciência ao cotidiano dos estudantes e promovendo uma aprendizagem significativa e ativa.</p>
+                        <p>Este recurso pedagógico reforça a importância do trabalho em equipe, da autonomia e da apresentação de resultados, alinhando-se aos princípios de uma educação transformadora inspirada em Paulo Freire. Ao longo das páginas, professores encontram orientações, exemplos de experimentos, hipóteses e desafios que facilitam a mediação do conhecimento, tornando as aulas mais dinâmicas e contribuindo para o desenvolvimento integral dos alunos como pequenos cientistas.</p>
+                        <div class="pulse-btn-container" style="margin-top: 25px;">
+                            <a href="https://drive.google.com/file/d/1fgQpL6WhPoIU4DU7hEC2KMhjhjcZpTuP/view?usp=sharing" class="pulse-button" rel="nofollow" target="_blank">
+                                <i class="fa-solid fa-book-open"></i> CLIQUE PARA ABRIR O MATERIAL!
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="split reveal" style="display: flex; gap: 30px; align-items: center; margin-top: 40px; flex-wrap: wrap;">
+                        <div class="split-media" style="flex: 1; min-width: 280px;">
+                            <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000036-8947489476/si_galileu_galilei.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px;">
+                        </div>
+                        <div class="split-text" style="flex: 1; min-width: 280px;">
+                            <h2><strong>DESCOBRINDO A CIÊNCIA</strong></h2>
+                            <p>A ciência nasce da curiosidade humana e da vontade de compreender como o mundo funciona. Desde pequenas, as crianças observam, questionam e buscam explicações para os acontecimentos ao seu redor. Perguntas como "por que chove?", "como uma planta cresce?", "por que alguns objetos afundam e outros flutuam?" ou "como o nosso corpo funciona?" representam o início do pensamento científico. Nos anos iniciais do Ensino Fundamental, a ciência tiene um papel fundamental no desenvolvimento da curiosidade, da criatividade e da capacidade de investigação dos estudantes. Nessa fase, as crianças deixam de apenas observar os fenômenos da natureza e passam a analisá-los, levantando hipóteses, realizando experiências, comparando resultados e construindo explicações para aquilo que acontece em seu cotidiano. A ciência não deve ser vista como um conjunto de palavras difíceis ou uma lista de informações que precisam ser memorizadas. Mais do que decorar conceitos, aprender Ciências significa desenvolver uma forma de pensar, questionar e compreender o ambiente em que vivemos. Ela funciona como uma ferramenta que ajuda os estudantes a interpretar situações do dia a dia e encontrar respostas por meio da observação e da investigação. Por meio da ciência, os alunos aprendem que as descobertas não acontecem de forma imediata, mas são construídas através de perguntas, testes, erros, novas tentativas e análises. Um experimento simples realizado em sala de aula, por exemplo, pode despertar a curiosidade e mostrar que é possível aprender investigando e buscando respostas. O ensino de Ciências também contribui para o desenvolvimento do pensamento crítico, pois incentiva os estudantes a não aceitarem todas as informações sem reflexão. Ao investigar um fenômeno, eles aprendem a observar evidências, comparar ideias e construir conhecimentos baseados em explicações fundamentadas.</p>
+                        </div>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>O CIENTISTA E O SEU TRABALHO</strong></h2>
+                        <p>Você já imaginou como descobrimos por que o céu é azul, como os aviões conseguem voar ou como a energia elétrica chega até nossas casas? Essas descobertas foram possíveis graças ao trabalho dos cientistas, pessoas que dedicam seu tempo para investigar, observar e compreender os fenômenos do mundo. Ao contrário da imagem apresentada em alguns filmes, os cientistas não são pessoas "malucas" trabalhando em laboratórios cheios de experiências perigosas. Na realidade, eles são pesquisadores curiosos que buscam respostas para perguntas importantes. Os cientistas podem ser comparados a detetives da natureza, pois observam pistas, fazem perguntas, realizam testes e analisam resultados para descobrir como as coisas acontecem. Sua principal ferramenta não é apenas um equipamento de laboratório, mas principalmente a curiosidade, a vontade de aprender e a busca por novos conhecimentos.</p>
+                    </div>
+
+                    <div class="split reveal" style="display: flex; gap: 30px; align-items: center; margin-top: 40px; flex-wrap: wrap;">
+                        <div class="split-media" style="flex: 1; min-width: 280px;">
+                            <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000038-38e4a38e4c/images%20%281%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px;">
+                        </div>
+                        <div class="split-text" style="flex: 1; min-width: 280px;">
+                            <h2><strong>ALBERT EINSTEIN</strong></h2>
+                            <p>Albert Einstein nasceu na Alemanha em 1879 e morreu nos EUA em 1955. Ele foi o físico mais famoso do mundo. Ele criou a Teoria da Relatividade. Ela explica como o espaço e o tempo funcionam. Ele também criou a famosa equação E=mc². Einstein mostrou que massa e energia são a mesma coisa. Imagine a massa como lenha e a energia como o fogo. Uma pequena quantidade de matéria pode virar uma energia gigante. Ele ganhou o Prêmio Nobel de Física em 1921 por explicar o efeito fotoelétrico. Isso é como a luz solar se transforma em energia elétrica. Essa descoberta ajuda a fazer a energia solar de hoje funcionar!<br/></p>
+                        </div>
+                    </div>
+
+                    <div class="split reveal" style="display: flex; gap: 30px; align-items: center; margin-top: 40px; flex-wrap: wrap;">
+                        <div class="split-media" style="flex: 1; min-width: 280px;">
+                            <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000040-b44d4b44d5/images%20%282%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px;">
+                        </div>
+                        <div class="split-text" style="flex: 1; min-width: 280px;">
+                            <h2><strong>MARIE CURIE</strong></h2>
+                            <p><strong>Marie Skłodowska-Curie</strong> (1867–1934) foi uma física e química polonesa naturalizada francesa que se tornou <strong>uma das cientistas mais brilhantes e influentes da história da humanidade</strong>. Ela revolucionou a ciência moderna ao cunhar o termo <strong>radioatividade</strong> e conduzir pesquisas pioneiras nessa área. Marie Curie quebrou barreiras de gênero ao se tornar a <strong>primeira mulher a ganhar um Prêmio Nobel</strong>, a única mulher a ganhá-lo duas vezes e a única pessoa na história laureada em <strong>dois campos científicos diferentes</strong> (Física e Química).</p>
+                        </div>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000042-4730247304/images%20%283%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>COMO OBSERVAR A CURIOSIDADE?</strong></h2>
+                        <p>A curiosidade das crianças é um elemento essencial para o desenvolvimento da aprendizagem científica. Mais do que uma característica do comportamento, ela funciona como o ponto de partida para que os alunos observem, questionem, investiguem e construam novos conhecimentos. No Ensino Fundamental I, o professor deve estar atento aos sinais de curiosidade dos estudantes, observando principalmente três aspectos:</p>
+                        <p><strong>1. As Perguntas:</strong> As perguntas revelam o nível de investigação da criança.</p>
+                        <ul>
+                            <li>É importante perceber se ela busca apenas informações simples, como "O que é isso?", ou se procura compreender causas e consequências, fazendo questionamentos como "Por que acontece?" e "O que pode acontecer se eu mudar algo?".</li>
+                        </ul>
+                        <p><strong>2. As Ações Práticas:</strong></p>
+                        <ul>
+                            <li>A curiosidade também aparece nas atitudes dos alunos. O professor pode observar o interesse em explorar objetos, o tempo de concentração, a vontade de experimentar, a forma como investigam situações novas e a persistência para solucionar pequenos desafios.</li>
+                        </ul>
+                        <p><strong>3. As Provocações:</strong> Criar situações diferentes em sala de aula estimula a investigação.</p>
+                        <ul>
+                            <li>A apresentação de novos materiais, experiências ou desafios desperta o interesse dos estudantes e permite observar aqueles que demonstram maior iniciativa para explorar e descobrir.</li>
+                            <li>Dessa forma, compreender e valorizar a curiosidade infantil permite ao professor criar estratégias de ensino mais investigativas, tornando a aprendizagem de Ciências mais significativa e próxima da realidade dos alunos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>COMO FAZER PERGUNTAS CIENTÍFICAS?</strong></h2>
+                        <p>Fazer perguntas é uma das principais habilidades de um pequeno investigador. No Ensino Fundamental I, ensinar os estudantes a elaborar perguntas científicas significa ajudá-los a transformar uma simples curiosidade em uma questão que pode ser observada, testada e investigada.</p>
+                        <p>A ciência começa com uma dúvida. Quando uma criança pergunta sobre algo que acontece ao seu redor, ela inicia um processo de investigação. O papel do professor é estimular esse questionamento, ajudando o aluno a desenvolver um pensamento mais crítico e organizado.</p>
+                        <p><strong>Exemplos de Perguntas Científicas:</strong></p>
+                        <p>● "De quanta água uma planta precisa para crescer melhor?"</p>
+                        <p>● "O que acontece com o gelo quando muda de ambiente?"</p>
+                        <p>● "Quais materiais conseguem flutuar na água?"</p>
+                        <p>Essas perguntas permitem que os alunos realizem observações, experimentos, registros e comparações para encontrar possíveis respostas.</p>
+                        <p><strong>A Fórmula da Pergunta Científica:</strong> Para facilitar a aprendizagem, os estudantes podem utilizar algumas expressões que ajudam a criar perguntas investigativas: "O que acontece se...?" Essa pergunta estimula a experimentação e a descoberta.</p>
+                        <p>Exemplos:</p>
+                        <p>● O que acontece se colocarmos uma planta sem luz?</p>
+                        <p>● O que acontece se misturarmos água e óleo?</p>
+                        <p>● O que acontece se colocarmos um objeto na água?</p>
+                        <p>Ao aprender a formular perguntas científicas, a criança desenvolve a curiosidade, a criatividade e a capacidade de investigar o mundo ao seu redor, tornando-se protagonista da própria aprendizagem.</p>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>ATIVIDADE PRÁTICA: OBSERVANDO O MUNDO AO MEU REDOR</strong></h2>
+                        <p>A Expedição Científica é uma atividade prática que permite aos estudantes explorarem o ambiente ao seu redor de forma investigativa e segura. Durante a atividade, as crianças assumem o papel de pequenos cientistas, observando, analisando e registrando informações encontradas na natureza.</p>
+                        <p>Essa experiência tem como objetivos:</p>
+                        <p>● Explorar ambientes naturais de forma segura e científica, desenvolvendo a capacidade de observar características do local, dos seres vivos e dos elementos presentes no ambiente.</p>
+                        <p>● Coletar e registrar dados reais por meio dos sentidos, utilizando a visão, o tato, a audição e o olfato para identificar diferentes características da natureza, como cores, texturas, sons e cheiros.</p>
+                        <p>● Desenvolver atitudes de respeito e cuidado com o meio ambiente, compreendendo a importância da preservação da natureza e da responsabilidade de cada pessoa na conservação dos recursos naturais.</p>
+                        <p>A atividade estimula a curiosidade, a investigação e o pensamento científico, aproximando os estudantes da prática de pesquisa realizada pelos cientistas.</p>
+                        <p><strong>Materiais necessários:</strong></p>
+                        <p>● Prancheta ou caderno de capa dura</p>
+                        <p>● Lápis de escrever</p>
+                        <p>● Lupa de mão (quando disponível)</p>
+                        <p>● Saco plástico transparente pequeno</p>
+                        <p><strong>Orientação aos Pequenos Cientistas:</strong> Durante a expedição, os estudantes devem agir como verdadeiros investigadores:</p>
+                        <p>● Observar com atenção;</p>
+                        <p>● Fazer perguntas sobre o ambiente;</p>
+                        <p>● Registrar suas descobertas;</p>
+                        <p>● Respeitar os seres vivos;</p>
+                        <p>● Evitar causar impactos na natureza.</p>
+                        <p>A ciência começa pela observação e pela curiosidade. Ao explorar o ambiente de forma responsável, os alunos desenvolvem habilidades importantes para compreender melhor o mundo em que vivem.</p>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>OBSERVAÇÃO DE FENÔMENOS DA NATUREZA</strong></h2>
+                        <p>A Expedição Científica é uma atividade investigativa que proporciona aos estudantes a oportunidade de observar e explorar o ambiente natural de maneira segura, organizada e científica. Durante a atividade, os alunos assumem o papel de pequenos pesquisadores, desenvolvendo habilidades de observação, registro e análise de informações.</p>
+                        <p><strong>Objetivos:</strong></p>
+                        <p>● Explorar um ambiente natural de forma segura e científica.</p>
+                        <p>● Coletar informações e registrar dados por meio da observação e dos sentidos.</p>
+                        <p>● Desenvolver a curiosidade e o pensamento investigativo.</p>
+                        <p>● Reconhecer a importância da preservação ambiental.</p>
+                        <p>● Praticar atitudes de respeito e cuidado com a natureza.</p>
+                        <p>● Compreender os princípios da ciência cidadã por meio da observação do ambiente.</p>
+                        <p><strong>Kit do Cientista de Campo (Preparação):</strong> Antes de iniciar a expedição, cada aluno deverá organizar seu material de investigação. O Kit do Cientista de Campo contém recursos simples, mas fundamentais para auxiliar na observação, coleta de informações e registro das descobertas realizadas durante a atividade.</p>
+                        <p><strong>Materiais Necessários:</strong></p>
+                        <p>● Prancheta ou caderno de capa dura</p>
+                        <p>● Lápis de escrever</p>
+                        <p>● Lupa de mão (quando disponível)</p>
+                        <p>● Saco plástico transparente pequeno</p>
+                        <p><strong>Orientações para os Investigadores:</strong> Durante a expedição, os estudantes deverão agir como verdadeiros cientistas, observando atentamente tudo o que encontrarem pelo caminho.</p>
+                        <p><strong>O que observar?</strong></p>
+                        <p>● Diferentes tipos de plantas;</p>
+                        <p>● Formatos e cores das folhas;</p>
+                        <p>● Pequenos animais e insetos;</p>
+                        <p>● Sons da natureza;</p>
+                        <p>● Características do solo;</p>
+                        <p>● Presença de água, pedras ou sementes.</p>
+                        <p><strong>O que registrar?</strong></p>
+                        <p>● O local visitado;</p>
+                        <p>● Data e horário da observação;</p>
+                        <p>● O que foi encontrado;</p>
+                        <p>● Desenhos das descobertas;</p>
+                        <p>● Curiosidades observadas;</p>
+                        <p>● Perguntas surgidas durante a investigação.</p>
+                    </div>
+
+                    <div class="split reveal" style="display: flex; gap: 30px; align-items: center; margin-top: 40px; flex-wrap: wrap;">
+                        <div class="split-media" style="flex: 1; min-width: 280px;">
+                            <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000044-435cd435cf/images%20%284%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px;">
+                        </div>
+                        <div class="split-text" style="flex: 1; min-width: 280px;">
+                            <h2><strong>REGISTROS DAS DESCOBERTAS</strong></h2>
+                            <p>O registro das descobertas por meio de desenhos, tabelas e anotações é uma ferramenta fundamental no processo de aprendizagem científica. Ele permite documentar observações, acompanhar o desenvolvimento de projetos e organizar informações coletadas durante as investigações.</p>
+                            <p>Além de auxiliar na validação de hipóteses, o registro contribui para o desenvolvimento da observação, da análise e da comunicação, tornando visível o processo de construção do conhecimento dos estudantes.</p>
+                            <p><strong>Benefícios do Registro Científico:</strong></p>
+                            <p>● Organiza as informações coletadas durante a investigação.</p>
+                            <p>● Permite acompanhar a evolução de projetos e experimentos.</p>
+                            <p>● Auxilia na validação ou reformulação de hipóteses.</p>
+                            <p>● Desenvolve habilidades de observação e análise.</p>
+                            <p>● Estimula a comunicação escrita e visual.</p>
+                            <p>● Favorece a aprendizagem significativa.</p>
+                            <p>● Valoriza o processo de construção do conhecimento.</p>
+                        </div>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000046-5365553657/CIENCIAS.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>ATIVIDADES INVESTIGATIVAS</strong></h2>
+                        <p>As atividades investigativas são estratégias de ensino que colocam os estudantes no centro do processo de aprendizagem, incentivando-os a observar, questionar e buscar respostas para situações do cotidiano. Nesse modelo de trabalho, os alunos assumem o papel de pequenos cientistas, desenvolvendo a curiosidade e o interesse pela descoberta de novos conhecimentos.</p>
+                        <p>Por meio da investigação, os estudantes são estimulados a formular hipóteses, realizar observações, testar ideias e analisar resultados. Durante esse processo, aprendem que a ciência é construída a partir de perguntas, pesquisas e experimentações, compreendendo que os erros e as novas tentativas fazem parte da construção do conhecimento.</p>
+                        <p>Diferentemente das aulas exclusivamente expositivas, as atividades investigativas promovam uma aprendizagem mais ativa e significativa. Ao participar diretamente das experiências e registrar suas descobertas, os alunos desenvolvem habilidades como pensamento crítico, resolução de problemas, autonomia e capacidade de argumentação, tornando o aprendizado mais dinâmico e contextualizado.</p>
+                        <p>● FAZER EXPOSIÇÕES COM ESSAS ATIVIDADES;</p>
+                        <p>● MOSTRAR REGISTROS FEITOS;</p>
+                        <p>● EXPLICAR PARA OS COLEGAS.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000048-3b3be3b3c0/images%20%285%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>DESENVOLVIMENTO DO PENSAMENTO CRÍTICO</strong></h2>
+                        <p>O desenvolvimento do pensamento crítico ocorre quando os estudantes são incentivados a refletir, questionar e construir suas próprias explicações sobre os fenômenos observados. Nesse contexto, o papel do educador deixa de ser apenas o de transmitir informações e passa a ser o de mediador da aprendizagem, criando situações que estimulem a curiosidade e a investigação. O foco não está apenas em encontrar a resposta correta, mas em compreender o processo utilizado para chegar a ela.</p>
+                        <p>Uma estratégia importante é a criação de conflitos cognitivos, ou seja, situações que desafiem as ideias prévias dos alunos e despertem a necessidade de investigar. Em vez de apresentar explicações prontas, o professor pode iniciar a atividade com perguntas abertas, como: "O que você acha que vai acontecer se...?" ou "Por que você acredita que isso acontece?". Esse tipo de questionamento estimula a reflexão, a argumentação e o levantamento de hipóteses.</p>
+                        <p>Antes da realização de experimentos ou atividades práticas, é fundamental que os estudantes registrem suas previsões e opiniões. Esse registro permite comparar as hipóteses iniciais com os resultados observados, favorecendo a construção do conhecimento científico. Por exemplo, ao invés de afirmar que determinado material flutua ou afunda, o professor pode solicitar que os alunos observem diferentes objetos, façam suas previsões e registrem suas ideias. Dessa forma, a aprendizagem torna-se mais significativa, participativa.</p>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>TRABALHO EM EQUIPE E AUTONOMIA</strong></h2>
+                        <p>O trabalho em equipe é uma importante estratégia para o desenvolvimento das habilidades sociais, da cooperação e da autonomia dos estudantes. Nas atividades investigativas, é fundamental que cada integrante do grupo tenha responsabilidades definidas, garantindo a participação de todos e evitando que apenas alguns alunos realizem todas as tarefas. Dessa forma, cada estudante contribui ativamente para a construção do conhecimento coletivo.</p>
+                        <p>Uma prática eficiente consiste em organizar grupos de três a quatro alunos e atribuir funções específicas para cada participante. Esses papéis devem ser alternados a cada nova atividade, permitindo que todos experimentem diferentes responsabilidades e desenvolvam diversas habilidades. Além de favorecer a colaboração, essa organização fortalece o senso de responsabilidade e o protagonismo dos estudantes.</p>
+                        <p><strong>Papéis no Grupo de Investigação Científica:</strong></p>
+                        <p><strong>Coordenador ou Cientista-Chefe</strong></p>
+                        <p>● Organiza o grupo durante a atividade.</p>
+                        <p>● Incentiva a participação de todos os colegas.</p>
+                        <p>● Auxilia no cumprimento das etapas da investigação.</p>
+                        <p>● Controla o tempo disponível para cada tarefa.</p>
+                        <p><strong>Diretor de Materiais ou Técnico</strong></p>
+                        <p>● Organiza e distribui os materiais necessários.</p>
+                        <p>● Cuida da montagem e da limpeza do espaço de trabalho.</p>
+                        <p>● Verifica se os recursos estão sendo utilizados corretamente.</p>
+                        <p><strong>Relator do Diário de Bordo</strong></p>
+                        <p>● Registra as hipóteses elaboradas pelo grupo.</p>
+                        <p>● Anota observações, resultados e conclusões.</p>
+                        <p>● Organiza as informações coletadas durante a investigação.</p>
+                        <p><strong>Ilustrador ou Designer de Dados</strong></p>
+                        <p>● Produz desenhos, esquemas e representações visuais.</p>
+                        <p>● Preenche tabelas e gráficos simples.</p>
+                        <p>● Auxilia na apresentação dos resultados obtidos pelo grupo.</p>
+                        <p>A distribuição de funções contribui para uma aprendizagem mais organizada, colaborativa e participativa, favorecendo tanto o desenvolvimento da autonomia individual quanto o fortalecimento do trabalho em equipe.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000050-32eb032eb2/reacoes-quimicas-og.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>REAÇÕES QUÍMICAS</strong></h2>
+                        <p>Uma reação química ocorre quando duas ou mais substâncias se combinam e se transformam, originando novas substâncias com características diferentes das originais. Diferentemente das transformações físicas, em que a matéria apenas muda de estado ou de forma, nas reações químicas ocorre uma alteração na composição da matéria. Um exemplo simples é a queima do papel, que se transforma em cinzas e fumaça, formando novas substâncias.</p>
+                        <p>Existem alguns sinais que indicam que uma reação química aconteceu. Entre os mais comuns estão a mudança de cor, a liberação de gases, a alteração de temperatura e a emissão de luz. Esses sinais podem ser observados em diversas situações do cotidiano, como o amadurecimento das frutas, a formação da ferrugem, a ação de comprimidos efervescentes na água e a produção de calor durante uma combustão.</p>
+                        <p>As reações químicas estão presentes em muitos momentos da nossa vida. Um exemplo bastante conhecido é a mistura de vinagre com bicarbonato de sódio. Quando essas substâncias entram em contato, ocorre uma reação que produz gás carbônico, formando bolhas e espuma. Experimentos como esse ajudam os estudantes a compreender, de forma prática e divertida, como as transformações químicas acontecem na natureza e no cotidiano.</p>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>MISTURA DE CORES</strong></h2>
+                        <p><strong>Materiais:</strong></p>
+                        <p>● 6 copos transparentes;</p>
+                        <p>● Água;</p>
+                        <p>● Corantes alimentícios nas cores vermelho, amarelo e azul;</p>
+                        <p>● Papel toalha.</p>
+                        <p><strong>Procedimento:</strong></p>
+                        <p>1. Organize os seis copos em linha reta.</p>
+                        <p>2. Encha com água apenas os copos 1, 3 e 5.</p>
+                        <p>3. Adicione corante vermelho no copo 1, amarelo no copo 3 e azul no copo 5.</p>
+                        <p>4. Deixe os copos 2, 4 e 6 vazios.</p>
+                        <p>5. Dobre tiras de papel toalha e conecte cada copo ao copo vizinho, formando uma ponte entre eles.</p>
+                        <p>6. Aguarde algumas horas e observe as mudanças.</p>
+                        <p><strong>O que Acontece?</strong></p>
+                        <p>A água colorida sobe pelas fibras do papel toalha e se desloca para os copos vazios. Esse movimento ocorre devido à capilaridade, um fenômeno que permite que a água se mova por pequenos espaços presentes no papel.</p>
+                        <p>À medida que as águas coloridas se encontram nos copos vazios, ocorre a mistura das cores primárias, formando novas cores.</p>
+                        <p><strong>Resultados Observados:</strong></p>
+                        <p>● Vermelho + Amarelo = Laranja</p>
+                        <p>● Amarelo + Azul = Verde</p>
+                        <p>● Azul + Vermelho = Roxo</p>
+                        <p><strong>Explicação Científica:</strong></p>
+                        <p>O experimento demonstra dois conceitos importantes da Ciência. O primeiro é a capilaridade, responsável pelo transporte da água através do papel toalha. O segundo é a mistura de cores, que mostra como as cores primárias podem se combinar para formar cores secundárias. Esse processo pode ser observado em diversas situações do cotidiano, como na pintura, na impressão de imagens e em fenômenos naturais.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000052-2f8702f872/e2fc432602caade0aec37e9822d2437d.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 400px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>O MOVIMENTO DA ÁGUA</strong></h2>
+                        <p>A capilaridade é um fenômeno físico que permite que a água se mova por espaços muito estreitos, chegando até mesmo a subir contra a ação da gravidade. Esse processo acontece naturalmente quando a água percorre pequenos canais, tubos ou fibras, como ocorre no papel toalha utilizado no experimento do Arco-Íris Caminhante.</p>
+                        <p>Esse movimento ocorre devido à ação conjunta de duas forças importantes. A primeira é a adesão, que faz com que a água se prenda às superfícies e às fibras microscópicas do papel. A segunda é a coesão, responsável por manter as moléculas de água unidas, fazendo com que uma molécula puxe a outra durante o deslocamento. Juntas, essas forças permitem que a água "caminhe" pelo papel e alcance locais mais altos.</p>
+                        <p>A capilaridade está presente em diversas situações da natureza. Nas plantas, por exemplo, ela desempenha um papel fundamental no transporte de água e nutrientes das raízes até as folhas, mesmo nas árvores mais altas. Graças a esse fenômeno, as plantas conseguem sobreviver, crescer e produzir seu próprio alimento, demonstrando como a ciência está presente em processos naturais do nosso cotidiano.</p>
+                    </div>
+
+                    <div class="section-heading reveal" style="margin-top: 40px;">
+                        <h2><strong>FLUTUAÇÃO E DENSIDADE</strong></h2>
+                    </div>
+
+                    <div class="split reveal" style="display: flex; gap: 30px; align-items: center; margin-top: 20px; flex-wrap: wrap;">
+                        <div class="split-media" style="flex: 1; min-width: 280px;">
+                            <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000054-e8a09e8a0b/OVO.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px;">
+                        </div>
+                        <div class="split-text" style="flex: 1; min-width: 280px;">
+                            <p>A flutuação dos objetos na água está diretamente relacionada à sua densidade. Quando um objeto é mais denso que a água, ele tende a afundar, como acontece com uma pedra ou uma moeda. Por outro lado, quando um objeto é menos denso que a água, ele flutua, como ocorre com uma rolha de cortiça, um pedaço de madeira ou de isopor. Assim, a capacidade de flutuar não depende apenas do peso do objeto, mas da relação entre sua massa e seu volume.</p>
+                            <p>Um exemplo interessante é o dos navios. Apesar de serem construídos com aço e possuírem grande peso, eles conseguem flutuar porque possuem grandes espaços preenchidos por ar em seu interior. Isso faz com que a densidade total do navio seja menor que a da água. Um experimento simples para observar esse fenômeno é o Ovo Flutuante: em água pura, o ovo afunda porque é mais denso que a água. Porém, ao adicionar bastante sal, a água se torna mais densa, permitindo que o ovo flutue. Esse experimento demonstra, de forma prática, a relação entre densidade e flutuação.</p>
+                        </div>
+                    </div>
+
+                    <div class="section-heading reveal" style="margin-top: 40px;">
+                        <h2><strong>FENÔMENOS DA NATUREZA (FRIO E CALOR, CÉU, ARCO-ÍRIS)</strong></h2>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 20px;">
+                        <p>A natureza está repleta de fenômenos que despertam a curiosidade das crianças. Muitas vezes observamos o céu, a chuva ou as mudanças de temperatura sem perceber que a ciência explica cada um desses acontecimentos. Compreender esses fenômenos ajuda os estudantes a desenvolverem a observação e o pensamento científico.</p>
+                    </div>
+
+                    <div class="split reveal" style="display: flex; gap: 30px; align-items: center; margin-top: 20px; flex-wrap: wrap;">
+                        <div class="split-media" style="flex: 1; min-width: 280px;">
+                            <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000064-ccc42ccc44/calor-vs-frio_1751980307409.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px;">
+                        </div>
+                        <div class="split-text" style="flex: 1; min-width: 280px;">
+                            <p><strong>Por que o céu é azul?</strong></p>
+                            <p>A luz do Sol parece branca, mas na verdade é formada por várias cores, como as do arco-íris. Quando essa luz atravessa a atmosfera terrestre, ela encontra partículas de ar e gases. A cor azul possui ondas menores e é espalhada com mais facilidade em todas as direções. Por isso, durante o dia, enxergamos o céu predominantemente azul.</p>
+                            <p><strong>Como o arco-íris se forma?</strong></p>
+                            <p>O arco-íris surge quando a luz do Sol atravessa pequenas gotas de água presentes no ar após a chuva. Cada gota funciona como um pequeno prisma, fazendo a luz mudar de direção, refletir em seu interior e se separar em diferentes cores. Como resultado, podemos observar as sete cores principais do arco-íris: vermelho, laranja, amarelo, verde, azul, anil e violeta.</p>
+                        </div>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000066-5fae65fae8/images%20%288%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>INVESTIGANDO O CRESCIMENTO DAS PLANTAS</strong></h2>
+                        <p>Investigar o crescimento das plantas é uma excelente forma de compreender como os seres vivos se desenvolvem e quais fatores influenciam sua sobrevivência. Por meio da observação contínua, os estudantes podem acompanhar as mudanças que ocorrem desde a semente até a planta adulta, identificando a importância da água, da luz solar, do solo e dos nutrientes para o seu crescimento.</p>
+                        <p>O ciclo de vida das plantas acontece em etapas. A primeira é a germinação, quando a semente recebe água, oxigênio e condições adequadas para iniciar seu desenvolvimento. Nesse momento surge a primeira raiz, responsável pela absorção de água e nutrientes. Em seguida ocorre a fase vegetativa, caracterizada pelo crescimento das raízes, do caule e das folhas, estruturas fundamentais para a produção de alimento por meio da fotossíntese.</p>
+                        <p>Após o crescimento, muitas plantas entram na fase de floração e frutificação, quando produzem flores, frutos e sementes. Por fim, ocorre a senescência, etapa natural em que a planta envelhece e completa seu ciclo de vida. Acompanhar essas transformações permite aos estudantes compreender a importância das plantas para o equilíbrio ambiental e desenvolver habilidades de observação, registro e investigação científica.</p>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>ABSORÇÃO DA ÁGUA PELOS MATERIAIS</strong></h2>
+                        <p>A absorção de água é a capacidade que alguns materiais possuem de captar e reter água em sua estrutura. Esse processo acontece devido à presença de pequenos espaços, poros ou fibras que permitem a entrada e o armazenamento do líquido. A quantidade de água absorvida varia de acordo com as características de cada material.</p>
+                        <p>Materiais porosos, como papel, tecido, esponja, algodão e madeira, absorvem água com facilidade porque possuem inúmeros espaços microscópicos em seu interior. Quando entram em contato com a água, esses espaços são preenchidos, fazendo com que o material fique úmido ou encharcado. Já materiais como plástico, vidro, metal e borracha apresentam baixa absorção, pois possuem superfícies mais compactas e impermeáveis, dificultando a entrada da água.</p>
+                        <p>A absorção ocorre por meio da atração entre as moléculas de água e a superfície do material. Em alguns casos, como no papel toalha e no algodão, a água também se movimenta pelos espaços internos através da capilaridade, espalhando-se rapidamente por toda a estrutura. Esse fenômeno pode ser observado em diversas situações do cotidiano, como a secagem das mãos com uma toalha, a utilização de esponjas na limpeza e a absorção da água pelo solo após a chuva.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000068-6fd296fd2b/Captura%20de%20tela%202026-07-16%20125033.png?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>QUEDAS DOS OBJETOS</strong></h2>
+                        <p>A queda dos objetos acontece devido à ação da gravidade, uma força invisível que atrai todos os corpos em direção ao centro da Terra. Sempre que soltamos um objeto, ele é puxado para baixo pela gravidade. Essa força atua sobre todos os objetos, independentemente do seu tamanho ou peso.<br/></p>
+                        <p>Em condições ideais, sem a presença do ar, todos os objetos cairiam com a mesma aceleração, chegando ao solo ao mesmo tempo. No entanto, em nosso cotidiano existe a resistência do ar, uma força que dificulta o movimento de alguns objetos durante a queda. Por isso, materiais leves e com grande área de contato, como folhas de papel ou penas, costumam cair mais lentamente do que objetos compactos, como moedas e pedras.</p>
+                        <p><strong>Fatores que Afetam a Queda dos Objetos:</strong></p>
+                        <p>● Gravidade: força que atrai os corpos para o centro da Terra.</p>
+                        <p>● Resistência do ar: atrito do ar que reduz a velocidade de queda de alguns objetos.</p>
+                        <p>● Formato do objeto: objetos mais abertos encontram maior resistência do ar.</p>
+                        <p>● Massa e tamanho: podem influenciar a queda quando existe resistência do ar.</p>
+                        <p>● Queda livre: ocorre quando apenas a gravidade atua sobre o objeto, situação possível apenas no vácuo.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000070-8a12d8a132/Captura%20de%20tela%202026-07-16%20125508.png?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 400px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="split reveal" style="display: flex; gap: 30px; align-items: center; margin-top: 40px; flex-wrap: wrap;">
+                        <div class="split-media" style="flex: 1; min-width: 280px;">
+                            <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000072-bd583bd585/images%20%289%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="width: 100%; border-radius: 12px;">
+                        </div>
+                        <div class="split-text" style="flex: 1; min-width: 280px;">
+                            <h2><strong>USO CONSCIENTE DA ÁGUA</strong></h2>
+                            <p>A água é um recurso natural indispensável para a vida. Ela está presente em diversas atividades do nosso cotidiano, como beber, cozinhar, tomar banho, lavar roupas e produzir alimentos. Embora grande parte do planeta seja coberta por água, apenas uma pequena quantidade é doce e adequada para o consumo humano. Por isso, é fundamental utilizá-la de forma consciente e responsável.</p>
+                            <p>O uso consciente da água consiste em adotar hábitos que evitem desperdícios e contribuam para a preservação desse recurso. Pequenas atitudes, como fechar a torneira ao escovar os dentes, reduzir o tempo de banho e consertar vazamentos, podem gerar uma grande economia de água. Além de proteger o meio ambiente, essas ações ajudam a garantir o abastecimento para as futuras gerações e podem reduzir os gastos financeiros das famílias.</p>
+                            <p>A preservação da água também é importante para a manutenção dos ecossistemas, dos rios, lagos e da biodiversidade. Quando utilizamos a água de forma responsável, contribuímos para o equilíbrio ambiental e para uma melhor qualidade de vida para todos.</p>
+                        </div>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>REDUÇÃO E REAPROVEITAMENTO DE RESÍDUOS</strong></h2>
+                        <p>A produção de resíduos faz parte do cotidiano das pessoas, mas é possível reduzir os impactos causados ao meio ambiente por meio de atitudes conscientes. A redução e o reaproveitamento dos materiais estão relacionados ao conceito dos 5 Rs da Sustentabilidade: Reduzir, Recusar, Reutilizar, Repensar e Reciclar. Essas práticas incentivam o consumo responsável e a diminuição da quantidade de lixo produzida diariamente.</p>
+                        <p>Entre os 5 Rs, a redução é considerada uma das ações mais importantes, pois busca evitar a geração de resíduos desde o início. Isso pode ser feito por meio da compra consciente, da utilização de produtos duráveis e da diminuição do consumo de materiais descartáveis. Já o reaproveitamento consiste em dar uma nova utilidade a objetos que poderiam ser descartados, prolongando sua vida útil e reduzindo a necessidade de novos recursos naturais.</p>
+                        <p>Ao adotar essas práticas, contribuímos para a preservação do meio ambiente, economizamos recursos e reduzimos a quantidade de resíduos enviados para aterros sanitários. Além disso, o reaproveitamento estimula a criatividade e a busca por soluções sustentáveis para problemas do cotidiano.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000074-df0a0df0a2/IMAGEN.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>RESOLUÇÃO DE PROBLEMAS DO COTIDIANO</strong></h2>
+                        <p>A resolução de problemas do cotidiano é uma importante aplicação do método científico, pois permite que os estudantes observem situações reais, identifiquem dificuldades e busquem soluções de forma organizada e fundamentada. Esse processo estimula a curiosidade, a investigação e a capacidade de tomar decisões com base em evidências e observações.</p>
+                        <p>Ao investigar problemas presentes em casa, na escola ou na comunidade, os alunos desenvolvem habilidades como pensamento crítico, criatividade, autonomia e trabalho colaborativo. Além disso, aprendem que a ciência não está presente apenas nos laboratórios, mas também em situações simples do dia a dia, como economizar água, organizar materiais, melhorar espaços ou encontrar formas mais eficientes de realizar determinadas tarefas.</p>
+                        <p>Utilizando o método científico, os estudantes aprendem a observar um problema, formular hipóteses, testar possíveis soluções, registrar resultados e avaliar qual alternativa apresentou melhor resultado. Esse processo fortalece a capacidade de análise e incentiva a busca por soluções inovadoras para desafios reais.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000076-193ba193bd/images%20%281%29.png?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>DESAFIOS EM GRUPO</strong></h2>
+                        <p>Os desafios em grupo são atividades que incentivam a colaboração, a comunicação e o trabalho em equipe. Por meio de situações que exigem planejamento, diálogo e tomada de decisões, os participantes aprendem a compartilhar ideias, respeitar opiniões e buscar soluções de forma coletiva.<br/></p>
+                        <p>No contexto escolar, essas atividades contribuem para o desenvolvimento de habilidades socioemocionais, como cooperação, responsabilidade, empatia e liderança. Além disso, estimulam a criatividade e a capacidade de resolver problemas, tornando a aprendizagem mais dinâmica e participativa.</p>
+                        <p>Ao enfrentar desafios em conjunto, os estudantes percebem a importância da contribuição de cada integrante para alcançar um objetivo comum. Dessa forma, fortalecemos vínculos entre colegas, desenvolvem a autonomia e compreendem que o trabalho colaborativo pode gerar resultados mais eficientes e significativos.</p>
+                        <p><strong>Exemplos de Desafios em Grupo:</strong></p>
+                        <p>● Construção de objetos utilizando materiais recicláveis.</p>
+                        <p>● Resolução de enigmas e desafios científicos.</p>
+                        <p>● Montagem de pontes ou estruturas com materiais simples.</p>
+                        <p>● Caça ao tesouro investigativo.</p>
+                        <p>● Gincanas educativas.</p>
+                        <p>● Desafios de observação e experimentação científica.</p>
+                        <p>● Jogos cooperativos voltados para a resolução de problemas.</p>
+                        <h2 style="text-align: center; margin-top: 20px;"><strong><em>JUNTOS SOMOS MAIS FORTES!</em></strong></h2>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000078-052c3052c5/Captura%20de%20tela%202026-07-16%20130947.png?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 400px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>MISSÕES INVESTIGATIVAS</strong></h2>
+                        <p>Uma equipe de cientistas que trabalha em uma estação de pesquisa ambiental localizada em uma floresta enfrentou um grande problema. Após uma forte tempestade, parte dos suprimentos foi danificada e a água potável disponível acabou se misturando com terra, folhas e pequenos pedregulhos.</p>
+                        <p>Agora, os pesquisadores precisam da ajuda de uma equipe de jovens cientistas para encontrar uma solução. A missão é desenvolver um sistema capaz de tornar a água visualmente mais limpa utilizando apenas materiais simples encontrados no ambiente.</p>
+                        <p><strong>O Desafio dos Alunos:</strong></p>
+                        <p>● Os estudantes deverão atuar como cientistas ambientais e construir um filtro mecânico capaz de remover a maior quantidade possível de impurezas presentes na água contaminada.</p>
+                        <p>● A equipe deverá planejar, testar materiais, elaborar hipóteses e registrar os resultados obtidos durante a investigação.</p>
+                    </div>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>CONSTRUÇÃO DE HIPÓTESES</strong></h2>
+                        <p>A construção de hipóteses é uma etapa fundamental do ensino por investigação, pois permite que os estudantes desenvolvam o pensamento científico e aprendam a formular explicações para os fenômenos observados. Nesse processo, os alunos deixam de ser apenas observadores e passam a atuar como pequenos cientistas, utilizando seus conhecimentos prévios para prever possíveis resultados antes de realizar uma investigação ou experimento.</p>
+                        <p>Nos anos iniciais, é comum que as crianças apresentem respostas baseadas em opiniões, preferências pessoais ou simples adivinhações. Por isso, o papel do professor é orientar os estudantes a elaborarem hipóteses fundamentadas em observações e informações já conhecidas. Uma forma simples de explicar esse conceito é apresentar a hipótese como uma explicação provisória, ou seja, uma ideia que parece fazer sentido, mas que precisa ser testada para verificar se está correta.</p>
+                        <p>Para auxiliar na organização do pensamento, os alunos podem utilizar uma estrutura simples de construção de hipóteses:</p>
+                        <p><strong>"Se eu fizer __________, então acontecerá __________, porque __________."</strong></p>
+                        <p>Essa estratégia ajuda a relacionar causa e efeito, estimulando o raciocínio lógico e a argumentação.</p>
+                        <p>Por exemplo:</p>
+                        <p>● Hipótese pouco estruturada: "Acho que a planta vai morrer."</p>
+                        <p>● Hipótese científica: "Se eu colocar a planta em um local sem luz, então suas folhas poderão amarelar, porque as plantas precisam da luz do Sol para produzir seu alimento."</p>
+                        <p>Ao desenvolver hipóteses, os estudantes aprendem a prever resultados, justificar suas ideias e compreender que a ciência é construída por meio de testes, observações e análises. Dessa forma, tornam-se mais participativos, curiosos e preparados para investigar o mundo ao seu redor.</p>
+                    </div>
+
+                    <figure class="figure reveal" style="margin-top: 40px; text-align: center;">
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000080-72db972dbb/joao_paulo_machado_nos_somos_feitos_de_hipoteses_e_prat_l3m89zw.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px;">
+                    </figure>
+
+                    <div class="text-block reveal" style="margin-top: 40px;">
+                        <h2><strong>APRESENTAÇÃO DOS RESULTADOS</strong></h2>
+                        <p>A apresentação dos resultados representa a etapa final do ciclo investigativo, momento em que os estudantes compartilham suas descobertas, explicam os processos realizados e refletem sobre os conhecimentos construídos durante a investigação. Essa fase é essencial para desenvolver a comunicação, a argumentação, o pensamento crítico e a capacidade de trabalhar em equipe.</p>
+                        <p>No Ensino Fundamental I, a divulgação dos resultados não precisa ser realizada apenas por meio de textos longos ou relatórios formais. A inovação pedagógica valoriza formas mais dinâmicas e acessíveis de apresentação, utilizando recursos visuais e interativos que permitam aos alunos expressarem suas ideias de maneira criativa.</p>
+                        <p>Ao apresentar suas descobertas, os estudantes deixam de ser apenas receptores de informações e tornam-se protagonistas da própria aprendizagem. Esse momento permite que expliquem suas hipóteses, comparem resultados e compreendam que a ciência também envolve comunicar e compartilhar conhecimentos.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA: MATERIAIS PRÁTICOS ================= -->
+        <div id="page-praticos" class="page-content">
+            <section>
+                <h1 class="wnd-align-center" style="text-align: center;"><strong>MATERIAIS PRÁTICOS</strong></h1>
+                <div class="grid-layout" style="margin-top: 30px;">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000028-4462444626/file_000000003d48720ebb92fd0013eb6342.png?ph=4770b3b4bc" alt="" loading="lazy">
+                    </div>
+                    <div>
+                        <p>Os materiais de ensino prático foram desenvolvidos para tornar o aprendizado de Ciências mais dinâmico, significativo e acessível aos estudantes do Ensino Fundamental I. Por meio de experimentos simples, utilizando materiais de fácil obtenção e baixo custo, os alunos são incentivados a observar, investigar, levantar hipóteses e compreender fenômenos científicos de maneira prática e participativa.</p>
+                        <p>Cada atividade foi planejada com objetivos pedagógicos claros, promovendo a curiosidade, o pensamento crítico, a criatividade e o trabalho em equipe. Além de facilitar a compreensão dos conteúdos, as práticas experimentais aproximam a ciência do cotidiano dos estudantes, despertando o interesse pela investigação científica e fortalecendo a aprendizagem por meio da experiência.</p>
+                        <p>Este material busca apoiar professores na realização de aulas mais envolventes, contribuindo para uma educação científica que valoriza a participação ativa dos alunos e a construção do conhecimento de forma contextualizada e significativa.</p>
+                        <div class="pulse-btn-container">
+                            <a href="https://drive.google.com/file/d/19LS3Q6yPj_VDiK6VvyQ4FPwUL_OcBeuq/view?usp=drivesdk" class="pulse-button" rel="nofollow" target="_blank">
+                                <i class="fa-solid fa-flask"></i> Abrir Materiais Práticos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>EXPRIMENTOS APRESENTAÇÃO</h2>
+                <p>1. O Mistério do Toque</p>
+                <p>Mistura de maisena com água que fica sólida ao ser apertada com força e líquida ao soltar. Excelente para exploração tátil e sensorial de texturas.</p>
+                <p>2. A Água Ambulante</p>
+                <p>Cores primárias viajam por folhas de papel-toalha e enchem copos vazios, formando novas cores. Indicado para alunos que precisam de tempo visual mais lento de processamento.</p>
+                <p>3. O Balão Invisível</p>
+                <p>A mistura de vinagre com bicarbonato cria um gás que infla uma luva ou balão sozinho. Adaptado com luvas para facilitar o manuseio motor e protetores para evitar sustos com barulho.</p>
+                <p>4. Pimenta Fujona</p>
+                <p>Pimenta em pó na água se afasta rápido ao menor toque de um cotonete com detergente. Funciona como uma metáfora visual concreta para ensinar a importância de lavar as mãos.</p>
+                <p>5. O Som das Garrafas</p>
+                <p>Garrafas iguais com níveis diferentes de água geram sons agudos e graves ao serem tocadas. Adaptado com corantes gradativos para associar visão ao som, e pelo toque para sentir vibrações.</p>
+            </section>
+
+            <section>
+                <h2 style="text-align: center;">COMO FAZER</h2>
+                
+                <p><strong>1. O Mistério do Toque</strong></p>
+                <p>Materiais:</p>
+                <ul>
+                    <li>Amido de milho (maisena)</li>
+                    <li>Água</li>
+                    <li>Bacia grande</li>
+                    <li>Corante alimentício de cor forte</li>
+                </ul>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000094-c90bbc90bd/WhatsApp%20Image%202026-07-28%20at%2018.57.51-3.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                </div>
+
+                <p><strong>2. A Água Ambulante</strong></p>
+                <p>Materiais:</p>
+                <ul>
+                    <li>3 copos transparentes</li>
+                    <li>Água</li>
+                    <li>Corante azul e amarelo</li>
+                    <li>Papel-toalha</li>
+                    <li>Fita dupla face</li>
+                </ul>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000096-9cda19cda3/WhatsApp%20Image%202026-07-28%20at%2018.57.51%20%281%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                </div>
+
+                <p><strong>3. O Balão Invisível</strong></p>
+                <p>Materiais:</p>
+                <ul>
+                    <li>Garrafa plástica pequena</li>
+                    <li>Vinagre</li>
+                    <li>Bicarbonato de sódio</li>
+                    <li>Bexiga ou luva de látex</li>
+                    <li>Colher ou funil</li>
+                </ul>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000098-acfc9acfcb/WhatsApp%20Image%202026-07-28%20at%2018.57.50.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                </div>
+
+                <p><strong>4. Pimenta Fujona</strong></p>
+                <p>Materiais:</p>
+                <ul>
+                    <li>Prato fundo</li>
+                    <li>Água</li>
+                    <li>Pimenta-do-reino moída (ou orégano)</li>
+                    <li>Detergente neutro</li>
+                    <li>Cotonete</li>
+                </ul>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000100-b8a5fb8a61/WhatsApp%20Image%202026-07-28%20at%2018.57.50%20%281%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                </div>
+
+                <p><strong>5. O Som das Garrafas</strong></p>
+                <p>Materiais:</p>
+                <ul>
+                    <li>4 ou 5 copos ou garrafas de vidro idênticas</li>
+                    <li>Água</li>
+                    <li>Colher de metal ou madeira</li>
+                    <li>Corante alimentício (várias cores)</li>
+                </ul>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000102-dd326dd328/WhatsApp%20Image%202026-07-28%20at%2018.57.51%20%282%29.jpeg?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                </div>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000104-092e8092ea/Captura%20de%20tela%202026-07-28%20191201.png?ph=4770b3b4bc" alt="" loading="lazy" style="max-width: 100%; width: 500px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                </div>
+            </section>
+
+            <section>
+                <h2><strong>RESULTADOS OBSERVADOS (ANOTAÇÕES)</strong></h2>
+                <p>A realização desses registros no Ensino Fundamental I adaptado é fundamental para o desenvolvimento pedagógico, cognitivo e inclusivo dos estudantes. O registro das atividades contribui para a concretização do pensamento, permitindo que as crianças transformem experiências práticas em conhecimentos organizados e significativos.</p>
+                <p>Além disso, favorece a comunicação alternativa, possibilitando que alunos não verbais ou com dificuldades de escrita expressem suas observações e aprendizagens por meio de desenhos, símbolos e marcações simples, garantindo sua participação ativa no processo educativo.</p>
+                <p>Os registros também promovem o desenvolvimento da alfabetização científica, ao introduzir de forma lúdica e acessível etapas como observação, experimentação e conclusão. Por fim, auxiliam a memória de trabalho, especialmente de alunos com déficit de atenção ou deficiência intelectual, pois permitem revisitar e consolidar os conhecimentos adquiridos durante as atividades realizadas.</p>
+                <p><strong>MODELO DE FICHA</strong></p>
+                <div class="pulse-btn-container" style="margin-top: 20px;">
+                    <a href="https://docs.google.com/document/d/10nEArcnMkVLgW5AaTeESO-pYhQTa8HKrj2o4bWaGK_w/edit?usp=sharing" class="pulse-button" rel="nofollow" target="_blank">
+                        <i class="fa-solid fa-file-lines"></i> Abrir Modelo de Ficha
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <h2><strong>EXPLICAÇÃO CIENTÍFICA</strong></h2>
+                <p>1. O Mistério do Toque</p>
+                <p>A mistura não tem viscosidade fixa. Sob pressão rápida, as partículas de amido se unem e agem como sólido. Sem pressão, elas escorrem como líquido.</p>
+                <p>2. A Água Ambulante</p>
+                <p>A água sobe pelos poros do papel-toalha contra a gravidade através da capilaridade. No copo vazio, as cores primárias se misturam e formam uma cor secundária.</p>
+                <p>3. O Balão Invisível</p>
+                <p>O vinagre (ácido) e o bicarbonato (base) reagem quimicamente e criam gás carbônico (CO₂). Esse gás precisa de espaço e infla o balão.</p>
+                <p>4. Pimenta Fujona</p>
+                <p>A água tem uma "pele" invisível criada pela união de suas moléculas (tensão superficial). O detergente quebra essa pele, fazendo a água e a pimenta correrem para os lados.</p>
+                <p>5. O Som das Garrafas</p>
+                <p>O som é gerado pela vibração da água e do ar. Garrafas com muita água vibram menos e produzem som grave (grosso); com pouca água, vibram mais e geram som agudo (fino).</p>
+            </section>
+
+            <section>
+                <div class="grid-layout">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000106-b8d21b8d22/Captura%20de%20tela%202026-07-28%20191503.png?ph=4770b3b4bc" alt="" loading="lazy">
+                    </div>
+                    <div>
+                        <h2><strong>QUESTÕES PARA REFLEXÃO</strong></h2>
+                        <p>Para promover uma melhor fixação dos conteúdos trabalhados, foi elaborada esta atividade, com o objetivo de reforçar os conhecimentos adquiridos durante as experiências práticas. Por meio dela, os estudantes terão a oportunidade de revisar conceitos, registrar observações e consolidar a aprendizagem de forma dinâmica, participativa e significativa.</p>
+                        <p>ATIVIDADE</p>
+                        <div class="pulse-btn-container" style="margin-top: 15px;">
+                            <a href="https://drive.google.com/file/d/1Cpl9wQ0BIPMt0NdAyAJg9mdMVE0Zcbi/view?usp=sharing" class="pulse-button" rel="nofollow" target="_blank">
+                                <i class="fa-solid fa-clipboard-question"></i> Abrir Atividade de Reflexão
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2><strong>ATIVIDADES PRÁTICAS</strong></h2>
+                <p><strong>1. Construção de um Terrário</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Coloque uma camada de pequenas pedras no fundo de um recipiente transparente.</li>
+                    <li>Adicione uma camada de areia e, em seguida, terra vegetal.</li>
+                    <li>Plante pequenas mudas ou sementes.</li>
+                    <li>Regue levemente.</li>
+                    <li>Feche o recipiente (se for adequado ao tipo de planta) ou mantenha-o aberto.</li>
+                    <li>Observe diariamente as mudanças ocorridas.</li>
+                </ol>
+
+                <p><strong>2. Relógio de Sol</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Fixe um palito no centro de um prato de papelão.</li>
+                    <li>Leve o relógio para um local ensolarado.</li>
+                    <li>Marque a posição da sombra do palito em diferentes horários do dia.</li>
+                    <li>Registre os horários correspondentes.</li>
+                    <li>Compare o movimento da sombra ao longo do tempo.</li>
+                </ol>
+
+                <p><strong>3. Filtro de Água Caseiro</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Corte uma garrafa plástica ao meio.</li>
+                    <li>Vire a parte superior da cabeça para baixo sobre a parte inferior.</li>
+                    <li>Coloque camadas de algodão, areia e pedrinhas.</li>
+                    <li>Despeje água com pequenas impurezas.</li>
+                    <li>Observe a passagem da água pelo filtro.</li>
+                    <li>Compare a aparência da água antes e depois da filtragem.</li>
+                </ol>
+
+                <p><strong>4. Modelagem do Sistema Solar</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Pesquise os planetas do Sistema Solar.</li>
+                    <li>Modele cada planeta utilizando massa de modelar.</li>
+                    <li>Diferencie os tamanhos e as cores dos planetas.</li>
+                    <li>Organize-os na ordem correta em relação ao Sol.</li>
+                    <li>Apresente as características principais de cada planeta.</li>
+                </ol>
+
+                <p><strong>5. Circuito Elétrico Simples</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Conecte os fios aos pólos da pilha.</li>
+                    <li>Ligue as extremidades dos fios aos terminais de LED.</li>
+                    <li>Observe o acendimento da luz.</li>
+                    <li>Teste o que acontece ao interromper uma das conexões.</li>
+                    <li>Discuta o caminho percorrido pela corrente elétrica.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2><strong>ATIVIDADES INVESTIGATIVA</strong></h2>
+                <p><strong>1. Qual Material Absorve Mais Água?</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Separe materiais como algodão, papel, tecido e esponja.</li>
+                    <li>Coloque a mesma quantidade de água sobre cada material.</li>
+                    <li>Observe qual absorve mais líquido.</li>
+                    <li>Registre os resultados.</li>
+                    <li>Compare as características dos materiais.</li>
+                </ol>
+
+                <p><strong>2. A Influência da Luz nas Plantas</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Plante sementes em recipientes iguais.</li>
+                    <li>Coloque um recipiente em local iluminado e outro em local com pouca luz.</li>
+                    <li>Regue ambos da mesma forma.</li>
+                    <li>Observe o crescimento durante alguns dias.</li>
+                    <li>Registre as diferenças encontradas.</li>
+                </ol>
+
+                <p><strong>3. Como o Calor Afeta os Materiais?</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Separe materiais como chocolate, gelo e manteiga.</li>
+                    <li>Observe suas características iniciais.</li>
+                    <li>Exponha-os ao calor por alguns minutos.</li>
+                    <li>Registre as mudanças observadas.</li>
+                    <li>Compare os resultados obtidos.</li>
+                </ol>
+
+                <p><strong>4. Quais Objetos São Magnéticos?</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Separe objetos de diferentes materiais.</li>
+                    <li>Utilize um ímã para testá-los.</li>
+                    <li>Observe quais objetos são atraídos.</li>
+                    <li>Registre os resultados.</li>
+                    <li>Classifique os materiais em magnéticos e não magnéticos.</li>
+                </ol>
+
+                <p><strong>5. O Caminho da Sombra</strong></p>
+                <p>Como fazer:</p>
+                <ol>
+                    <li>Posicione um objeto em local ensolarado.</li>
+                    <li>Marque a ponta da sombra em diferentes horários.</li>
+                    <li>Registre as observações.</li>
+                    <li>Compare o tamanho e a direção da sombra ao longo do dia.</li>
+                    <li>Elabore uma conclusão sobre o movimento aparente do Sol.</li>
+                </ol>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA: ATIVIDADES EXTRAS ================= -->
+        <div id="page-extras" class="page-content">
+            <section>
+                <h1 class="wnd-align-center" style="text-align: center;"><strong>ATIVIDADES EXTRAS</strong></h1>
+                <div class="grid-layout" style="margin-top: 30px;">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000032-348ed348ef/223885.png" alt="Atividades Extras">
+                    </div>
+                    <div>
+                        <p>O material <strong>"Atividades Extras"</strong> foi desenvolvido com o propósito de ampliar e fortalecer as aprendizagens construídas em sala de aula, oferecendo propostas complementares que estimulam a curiosidade, a criatividade e o protagonismo dos estudantes. As atividades foram planejadas para proporcionar momentos de aprofundamento dos conteúdos trabalhados, permitindo que os alunos explorem os conhecimentos de maneira diversificada, dinâmica e significativa.</p>
+                        <p>Além de contribuir para a consolidação da aprendizagem, este material busca despertar o interesse pela investigação, pela descoberta e pela resolução de problemas, promovendo o desenvolvimento da autonomia, da responsabilidade e do pensamento crítico.</p>
+                    </div>
+                </div>
+                <div class="pulse-btn-container" style="margin-top: 30px;">
+                    <a href="https://drive.google.com/drive/folders/1BTk68_pOXBuSpDqaTswGr0TVXHkTZbfD?usp=sharing" class="pulse-button" rel="nofollow" target="_blank">
+                        <i class="fa-solid fa-folder-open"></i> Abrir Atividades Extras
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA: IDEIAS DE PROJETOS ================= -->
+        <div id="page-projetos" class="page-content">
+            <section>
+                <h1 class="wnd-align-center" style="text-align: center;"><strong>IDEIAS E PROJETOS</strong></h1>
+                <div class="grid-layout" style="margin-top: 30px;">
+                    <div>
+                        <img src="https://4770b3b4bc.cbaul-cdnwnd.com/e9877f79eea8ec195d36921e5c8173b1/200000030-33df433df6/images.jpeg?ph=4770b3b4bc" alt="" loading="lazy">
+                    </div>
+                    <div>
+                        <ul>
+                            <li>Horta Escolar</li>
+                            <li>Pequenos Cientistas</li>
+                            <li>Reciclagem e Sustentabilidade</li>
+                            <li>Guardiões da Água</li>
+                            <li>Estação Meteorológica</li>
+                            <li>Jardim das Borboletas</li>
+                            <li>Compostagem na Escola</li>
+                            <li>Alimentação Saudável</li>
+                            <li>Universo em Sala</li>
+                            <li>Feira de Ciências</li>
+                        </ul>
+                        <ul>
+                            <li><strong>Mini Feira de Ciências</strong>: apresentação de experimentos simples desenvolvidos pelos alunos, estimulando a investigação, a comunicação científica e o protagonismo estudantil.</li>
+                            <li><strong>Exposições Temáticas</strong>: organização de mostras sobre temas científicos estudados, com produção de cartazes, maquetes, modelos e trabalhos criativos para compartilhamento com a comunidade escolar.</li>
+                        </ul>
+                        <ul>
+                            <li>Exploradores da Natureza</li>
+                            <li>Energia no Dia a Dia</li>
+                            <li>Corpo Humano em Ação</li>
+                            <li>Detetives do Solo</li>
+                            <li>Cientistas do Futuro</li>
+                        </ul>
+                        <p>A <strong>Mini Feira de Ciências</strong> e as <strong>Exposições Temáticas</strong> são excelentes estratégias para valorizar as produções dos estudantes, incentivar a pesquisa, fortalecer a aprendizagem significativa e promover a integração entre escola, família e comunidade.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA: CONTATO ================= -->
+        <div id="page-contato" class="page-content">
+            <section>
+                <h1 class="wnd-align-center" style="text-align: center;"><strong>Contato</strong></h1>
+                <p class="wnd-align-justify">Estamos à disposição para esclarecer suas dúvidas, receber sugestões e fornecer o suporte que você precisa. Entre em contato conosco pelos canais disponíveis e nossa equipe terá o prazer em atendê-lo o mais breve possível.</p>
+                <p class="wnd-align-justify">Preencha o formulário de contato ou utilize nossas informações de atendimento para falar conosco. Sua mensagem é muito importante e faremos o possível para responder com rapidez e eficiência.</p>
+                <p class="wnd-align-justify">Agradecemos sua visita e esperamos poder ajudar você!</p>
+                
+                <div style="margin-top: 30px; background: var(--bg-light); padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <p><br><strong>Endereço</strong><br>Distrito Barão de Serra Branca, rua Professor Luiz Pereira, 12, Santana do Matos/RN</p>
+                    <p><strong>Telefone (WhatsApp):</strong><br>84 999464869</p>
+                    <p><strong>E-mail:</strong> deniltonvitor12@gmail.com</p>
+                    <p><strong>Instagram:</strong><br>@_denilton._</p>
+                    <p><strong>Facebook:</strong><br>Denilton Vitor</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <strong>AUTOR: Denilton Vitor L. da Silva</strong>
+            </div>
+            <div class="footer-links">
+                <span>Desenvolvido por Webnode</span>
+                <a href="#" rel="nofollow">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('header nav ul li').forEach(li => {
+                li.classList.remove('wnd-active', 'wnd-active-path');
+            });
+
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            const activeLi = document.getElementById('nav-' + pageId);
+            if (activeLi) {
+                activeLi.classList.add('wnd-active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
